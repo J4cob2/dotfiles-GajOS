@@ -1,5 +1,6 @@
 {
     "layer": "top",
+    "width": 1800,
     "modules-left": ["cpu","memory","temperature"],
     "modules-center": ["hyprland/workspaces"],
     "modules-right": ["network","bluetooth","pulseaudio#output","pulseaudio#input","battery", "clock"],
@@ -7,46 +8,51 @@
         "max-length": 50
     },
     "battery": {
-        "format": "{capacity}% {icon}",
-        "format-icons": ["", "", "", "", ""]
+	"bat": "BAT0",
+	"interval": 60,
+	"format": "{capacity}% {icon}",
+	"format-icons": {
+		"default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+		"charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
+	    }
     },
-    "clock": {
-        "format-alt": "{:%a, %d. %b  %H:%M}"
+     "clock": {
+	"interval": 60,
+        "format-alt": "{:%a, %d. %b  %H:%M}",
+		"tooltip-format": "{:%Y-%m-%d}",
+		"tooltip": true
     },
     "network": {
-	    "interface": "wlp0s20f3",
-	    "format": "{ifname}",
-	    "format-wifi": "{essid} ({signalStrength}%) ",
-	    "format-ethernet": "{ifname} ",
-	    "format-disconnected": "", //An empty format will hide the module.
-	    "format-disconnected": "",
-	    "tooltip-format": "{ifname}",
-	    "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
-	    "tooltip-format-ethernet": "{ifname} ",
-	    "tooltip-format-disconnected": "Disconnected",
-	    "max-length": 50
+	"interface": "wlp0s20f3",
+	"format-wifi": " 󰖩",
+	"format-ethernet": " ",
+	"format-disconnected": "󱛅",
+	"tooltip-format-wifi": " 󰖩 {essid}",
+	"tooltip-format-ethernet": "  {essid}",
+	"tooltip-format-disconnected": "󱛅 {essid}",
+	"max-length": 50
     },
     "hyprland/workspaces": {
-	    "format": "{name}: {icon}",
+	    "format": "",
 	    "on-click": "activate",
 	    "format-icons": {
-		    "Workspace 1": "",
-		    "Workspace 2": "",
-		    "Workspace 3": "",
-		    "Workspace 4": "",
-		    "active": "",
-		    "default": ""
+		    
 	    },
-	    "sort-by-id": true
+	    "sort-by-id": true,
+	    "persistent": true,
+	    "persistent-workspaces": {
+		"*": [1,2,3,4,5,6,7,8,9,10]
+	    }
     },
     "bluetooth": {
 	// "controller": "controller1", // specify the alias of the controller if there are more than 1 on the system
-	    "format": " {status}",
-	    "format-disabled": "", // an empty format will hide the module
-	    "format-connected": " {num_connections} connected",
-	    "tooltip-format": "{controller_alias}\t{controller_address}",
-	    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
-	    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}"
+	"format": "󰂯",
+	"format-disabled": "󰂲", // an empty format will hide the module
+	"format-connected": "󰂱",
+	"tooltip-format": "{controller_alias}\t{controller_address}",
+	"tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+	"tooltip-format-enumerate-connected": "{device_alias}\t{device_address}"
+	
     },
     "pulseaudio#input": {
         "format-source": "",
@@ -55,13 +61,13 @@
         "tooltip": false
     },
     "pulseaudio#output": {
-	    "format": "{icon} {volume}%",
-	    "format-muted": "",
-	    "format-icons": {
-		    "headphone": "",
-		    "default": ["","", ""]
-	    },
-	    "on-click": "pavucontrol"
+	"format": "{icon} {volume}%",
+	"format-muted": "",
+	"format-icons": {
+		"headphone": "",
+		"default": ["","", ""]
+	},
+	"on-click": "pavucontrol"
     },
     "cpu": {
 	    "interval": 10,

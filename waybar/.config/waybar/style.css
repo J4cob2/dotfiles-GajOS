@@ -1,0 +1,90 @@
+* {
+    all: unset;
+    font-family: "Iosevka Nerd Font Propo", monospace;
+}
+
+window#waybar {
+    background-color: rgba(20, 20, 20, 0.75);
+    color: #e5e5e5;
+    border: 2px solid;
+    border-radius: 15px 15px 15px 15px;
+    
+}
+.modules-left {
+    margin-left: 16px;
+    font-weight: 700;
+    color: #e5e5e5;
+}
+.modules-center {
+    margin-left: 16px;
+    margin-right: 16px;
+    color: #e5e5e5;
+}
+.modules-right {
+    margin-right: 16px;
+    font-weight: 700;
+    color: #e5e5e5;
+}
+
+#workspaces {
+    min-width: 90px;
+    font-size: 0.4rem;
+    padding: 2px 8px;
+    margin: 11px 0;
+    border-radius: 99px;
+}
+#workspaces button {
+    background-color: rgba(40,40,40,1);
+    color: transparent;
+    padding: 0px 8px;
+    border-radius: 99px;
+    margin: 0 2px;
+    min-width: 4px;
+}
+#workspaces button.active {
+    background-color: #e5e5e5;
+    color: @on-primary;
+    min-width: 0.5rem;
+    transition:none;
+}
+
+#cpu {
+    padding: 0 8px;
+}
+#memory {
+    padding: 0 8px;
+}
+#temperature {
+    padding: 0 8px;
+}
+
+#clock {
+    padding: 0 8px;
+}
+#battery {
+    padding: 0 8px;
+}
+#pulseaudio.input {
+    padding: 0 8px;
+}
+#pulseaudio.output {
+    padding: 0 8px;
+}
+#bluetooth {
+    padding: 0 8px;
+}
+#network {
+    padding: 0 8px;
+}
+
+tooltip label {
+    background: rgba(20,20,20,0.75);
+    color: #e5e5e5;
+
+    padding: 6px 10px;
+
+    border: 1px solid @outline;
+    border-radius: 8px;
+
+    font-size: 1rem;
+}

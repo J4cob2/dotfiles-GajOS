@@ -10,11 +10,15 @@ local secondMod = "SUPER + SHIFT"
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(secondMod .. " + Q", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(secondMod .. " + Q", hl.dsp.exec_cmd(p.powerMenu))
 
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(p.terminal))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(p.fileManager))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(p.mainMenu))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(p.browser))
+
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("~/dotfiles/hypr/.config/hypr/scripts/restart.sh"))
+
 
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())

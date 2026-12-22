@@ -10,6 +10,7 @@ local programs = {
     browser         = "librewolf",
     discord         = "vesktop",
     spotify         = "spotatui",
+    powerMenu	    = "wlogout",
 
     mainMenu        = "rofi -show drun",
     optionsMenu     = "",
